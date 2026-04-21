@@ -1,0 +1,131 @@
+/Users/chiaragobbi/.local/share/virtualenvs/multi-level-resource-detection-Miv7-IzF/bin/python3.9 /Users/chiaragobbi/Desktop/Università/dottorato/periodo-estero/multi-level-resource-detection/test.py
+Index(['event_id', 'event_activity', 'event_timestamp', 'products',
+       'customers', 'employees', 'orders', 'items', 'packages'],
+      dtype='object')
+['products', 'customers', 'employees', 'orders', 'items', 'packages']
+products -> items
+LC: 1..* - 1..*
+EC: 1..* - 1..*
+TR: Di
+
+customers -> orders
+LC: 1 - 1..*
+EC: 0...1 - 1
+TR: Di
+
+products -> packages
+LC: 1..* - 1..*
+EC: 1..* - 0...1
+TR: Di
+
+products -> orders
+LC: 1..* - 1..*
+EC: 1..* - 0...1
+TR: Di
+
+employees -> items
+LC: 1..* - 1..*
+EC: 0...1 - 1..*
+TR: Di
+
+items -> packages
+LC: 1..* - 1
+EC: 1..* - 0...1
+TR: Di
+
+customers -> items
+LC: 1 - 1..*
+EC: 0...1 - 1..*
+TR: Di
+
+employees -> packages
+LC: 1..* - 0...*
+EC: 1..* - 0...1
+TR: Di
+
+employees -> orders
+LC: 1 - 0...*
+EC: 0...1 - 0...1
+TR: Di
+
+items -> orders
+LC: 1..* - 1
+EC: 1..* - 0...1
+TR: Di
+
+customers -> products
+LC: 1..* - 1..*
+EC: 0...1 - 1..*
+TR: P
+
+products -> employees
+LC: 1..* - 1..*
+EC: 1..* - 0...1
+TR: P
+
+customers -> employees
+LC: 0...* - 1..*
+EC: 0...1 - 0...1
+TR: P
+
+Welcome to the CBC MILP Solver
+Version: 2.10.3
+Build Date: Dec 15 2019
+
+command line - /Users/chiaragobbi/.local/share/virtualenvs/multi-level-resource-detection-Miv7-IzF/lib/python3.9/site-packages/pulp/apis/../solverdir/cbc/osx/i64/cbc /var/folders/44/ktvmskg96pn9dft_13yjb_000000gn/T/f915606081ba4f268b8bca69396e5b7b-pulp.mps -timeMode elapsed -branch -printingOptions all -solution /var/folders/44/ktvmskg96pn9dft_13yjb_000000gn/T/f915606081ba4f268b8bca69396e5b7b-pulp.sol (default strategy 1)
+At line 2 NAME          MODEL
+At line 3 ROWS
+At line 21 COLUMNS
+At line 81 RHS
+At line 98 BOUNDS
+At line 108 ENDATA
+Problem MODEL has 16 rows, 9 columns and 38 elements
+Coin0008I MODEL read with 0 errors
+Option for timeMode changed from cpu to elapsed
+Continuous objective value is 15 - 0.00 seconds
+Cgl0003I 0 fixed, 6 tightened bounds, 0 strengthened rows, 0 substitutions
+Cgl0004I processed model has 16 rows, 9 columns (6 integer (0 of which binary)) and 38 elements
+Cbc0012I Integer solution of 15 found by DiveCoefficient after 0 iterations and 0 nodes (0.03 seconds)
+Cbc0001I Search completed - best objective 15, took 0 iterations and 0 nodes (0.03 seconds)
+Cbc0035I Maximum depth 0, 0 variables fixed on reduced cost
+Cuts at root node changed objective from 15 to 15
+Probing was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Gomory was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Knapsack was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Clique was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+MixedIntegerRounding2 was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+FlowCover was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+TwoMirCuts was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+ZeroHalf was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+
+Result - Optimal solution found
+
+Objective value:                15.00000000
+Enumerated nodes:               0
+Total iterations:               0
+Time (CPU seconds):             0.00
+Time (Wallclock seconds):       0.03
+
+Option for printingOptions changed from normal to all
+Total time (CPU seconds):       0.00   (Wallclock seconds):       0.04
+
+level_employees: 2.0
+level_packages: 0.0
+level_customers: 2.0
+level_products: 2.0
+level_items: 1.0
+level_orders: 0.0
+Assignment of object types to layers:
+{2.0: {'customers', 'products', 'employees'}, 0.0: {'packages', 'orders'}, 1.0: {'items'}}
+
+Process View (without matching event types):
+{0.0: [['packages'], ['orders']], 1.0: [['items']], 2.0: [['customers', 'products', 'employees']]}
+
+Resulting Process Views with matching Eventtypes:
+{0.0: [(['packages'], {'create package', 'failed delivery', 'send package', 'package delivered'}), (['orders'], {'pay order', 'place order', 'confirm order', 'payment reminder'})], 1.0: [(['items'], {'item out of stock', 'reorder item', 'pick item'})], 2.0: [(['customers', 'products', 'employees'], set())]}
+('products', 'items') {'products->items': '1..N', 'items->products': '1'}
+('customers', 'employees') {'customers->employees': '1..N', 'employees->customers': '0..N'}
+('customers', 'orders') {'customers->orders': '1..N', 'orders->customers': '1'}
+('employees', 'packages') {'employees->packages': '0..N', 'packages->employees': '1..N'}
+('orders', 'items') {'orders->items': '1..N', 'items->orders': '1'}
+('items', 'packages') {'items->packages': '1', 'packages->items': '1..N'}
